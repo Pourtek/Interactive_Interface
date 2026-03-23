@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pourtek Interactive Screens - Live Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px 20px;
+            line-height: 1.6;
+            color: #2c3e50;
+        }
+        
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0A2463 0%, #3E92CC 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header .subtitle {
+            font-size: 18px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 50px 40px;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0A2463;
+            margin-bottom: 20px;
+        }
+        
+        .intro-text {
+            font-size: 17px;
+            color: #5A6C7D;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .highlights {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border-left: 4px solid #3E92CC;
+        }
+        
+        .highlights h3 {
+            color: #0A2463;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .highlights ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .highlights li {
+            padding: 12px 0 12px 32px;
+            position: relative;
+            font-size: 16px;
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+        
+        .highlights li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #3E92CC;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        
+        .use-cases {
+            margin-bottom: 40px;
+        }
+        
+        .use-cases h3 {
+            color: #0A2463;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .use-case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .use-case-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            text-align: center;
+            font-size: 15px;
+            color: #2c3e50;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .use-case-item:hover {
+            border-color: #3E92CC;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(62, 146, 204, 0.15);
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #0A2463 0%, #3E92CC 100%);
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h3 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: white;
+            color: #0A2463;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 17px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .cta-button.secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .contact-info {
+            margin-top: 25px;
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        .contact-info strong {
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 40px;
+            background: #f8f9fa;
+            color: #5A6C7D;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .header .subtitle {
+                font-size: 16px;
+            }
+            
+            .content {
+                padding: 30px 25px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .cta-button {
+                width: 100%;
+            }
+            
+            .use-case-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>See the Pourtek Interface in Action</h1>
+            <p class="subtitle">Interactive touchscreens powered by a gaming engine for self-pour systems</p>
+        </div>
+        
+        <div class="content">
+            <p class="intro-text">
+                Pourtek screens use a gaming engine to create interactive 3D experiences that turn beverage service into a memorable moment. The same technology powers our mobile Tekerator units and permanent tap wall installations.
+            </p>
+            
+            <div class="video-wrapper" style="padding-bottom: 0; height: auto; background: linear-gradient(135deg, #0A2463 0%, #3E92CC 100%); padding: 60px 40px; text-align: center; border-radius: 12px;">
+                <div style="max-width: 600px; margin: 0 auto;">
+                    <div style="background: white; border-radius: 50%; width: 100px; height: 100px; margin: 0 auto 30px; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0,0,0,0.15);">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="#3E92CC">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <h3 style="color: white; font-size: 26px; margin-bottom: 15px; font-weight: 700;">Watch the Interface Demo</h3>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 17px; margin-bottom: 30px; line-height: 1.6;">See the interactive 3D experience in action (30 seconds)</p>
+                    <a href="https://www.youtube.com/watch?v=H_kpvcuCckQ" 
+                       target="_blank"
+                       style="display: inline-block; padding: 18px 50px; background: white; color: #0A2463; text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.2); transition: all 0.3s ease;">
+                        ▶ Watch Demo Video
+                    </a>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-top: 20px;">Opens in new tab</p>
+                </div>
+            </div>
+            
+            <div class="highlights">
+                <h3>What You're Seeing:</h3>
+                <ul>
+                    <li>Interactive touchscreens powered by a gaming engine</li>
+                    <li>Immersive 3D graphics that guests engage with, not just tap and pour</li>
+                    <li>Self-service with sampling capability before committing to a full pour</li>
+                    <li>Real-time consumption data tracked through Salesforce platform</li>
+                    <li>Fully customizable with your branding, colors, and messaging</li>
+                    <li>Cloud-based management accessible from anywhere</li>
+                </ul>
+            </div>
+            
+            <div class="use-cases">
+                <h3>Ideal For:</h3>
+                <div class="use-case-grid">
+                    <div class="use-case-item">Luxury Residential Clubhouses</div>
+                    <div class="use-case-item">Hotel Lobby Bars & Lounges</div>
+                    <div class="use-case-item">Golf Club Facilities</div>
+                    <div class="use-case-item">Taprooms & Breweries</div>
+                    <div class="use-case-item">Corporate Events (Mobile Units)</div>
+                    <div class="use-case-item">Festivals & Outdoor Events (Mobile Units)</div>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <h3>Ready to Upgrade Your Beverage Experience?</h3>
+                <p style="font-size: 17px; margin-bottom: 10px;">Let's discuss how Pourtek screens fit your space, whether permanent installation or mobile unit.</p>
+                
+                <div class="cta-buttons">
+                    <a href="/cdn-cgi/l/email-protection#7b3a1f09121a153b2b140e090f1e105518141644080e19111e180f462f1e101e091a0f14095b32150a0e120902" class="cta-button">
+                        Email Adrian
+                    </a>
+                    <a href="tel:+15138461970" class="cta-button secondary">
+                        Call: 513-846-1970
+                    </a>
+                </div>
+                
+                <div class="contact-info">
+                    <strong>Adrian Stover</strong><br>
+                    Business Development<br>
+                    <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aaebced8c3cbc4eafac5dfd8decfc184c9c5c7">[email&#160;protected]</a> | www.pourtek.com
+                </div>
+ 
